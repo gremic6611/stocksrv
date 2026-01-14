@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package stockdata;
+
+option java_multiple_files=true;
+option java_package="cz.gremic.stokdata";
+
+
+service StockTradingService{
+  // UNARY - RPC -> get stock price
+  rpc getPrice(StockReq) returns (StockResp);
+  
+  // server streaming
+  rpc subscribeStockPriceStream(StockReq) returns (stream StockResp); 
+  
+}
+
+message StockReq{
+  string symbol=1;
+}
+
+message StockResp{
+  string symbol=1;
+  double price=2;
+  string timestamp=3;
+}
